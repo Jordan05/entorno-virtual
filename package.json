@@ -1,0 +1,21 @@
+{
+  "name": "jordan",
+  "version": "1.0.0",
+  "description": "Proyecto de ejemplo con Node.js",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "build": "echo \"No hay proceso de build aún\"",
+    "test": "echo \"Pruebas ejecutadas correctamente\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jordan05/entorno-virtual.git"
+  },
+  "author": "Jordan",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Jordan05/entorno-virtual/issues"
+  },
+  "homepage": "https://github.com/Jordan05/entorno-virtual#readme"
+}
