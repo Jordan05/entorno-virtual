@@ -1,1 +1,40 @@
-asd
+name: Python Docker CI
+
+on:
+  push:
+    branches: [ "Jordan" ]
+  pull_request:
+    branches: [ "Jordan" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1️⃣ Clona tu repositorio
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2️⃣ Configura Python (elige la versión que necesites, aquí 3.11)
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: 3.11
+
+      # 3️⃣ Instala dependencias de tu proyecto (si tienes requirements.txt)
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      # 4️⃣ Construye la imagen Docker
+      - name: Build Docker image
+        run: docker build -t jordan-app .
+
+      # 5️⃣ (Opcional) Ejecuta la imagen para verificar que funciona
+      - name: Run Docker container
+        run: docker run --rm jordan-app
+
+      # 6️⃣ (Opcional) Ejecuta tests dentro del contenedor
+      #- name: Run tests
+      #  run: docker run --rm jordan-app python -m unittest discover
